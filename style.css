@@ -144,12 +144,6 @@ body {
   color: var(--text);
 }
 
-.filter-btn.active {
-  background: rgba(74, 222, 128, 0.12);
-  border-color: rgba(74, 222, 128, 0.3);
-  color: var(--success);
-}
-
 .nav-icon {
   font-size: 1.1rem;
   width: 1.5rem;
@@ -242,12 +236,59 @@ body {
 
 /* Date navigation */
 .date-nav,
-.month-nav {
+.month-nav,
+.week-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 0.75rem;
+}
+
+.week-label {
+  text-align: center;
+}
+
+.week-label h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+/* View filter bars */
+.view-filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.view-filter-btn {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-filter-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.view-filter-btn.active {
+  background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+  color: #fff;
+  font-weight: 600;
 }
 
 .date-arrow {
@@ -329,6 +370,38 @@ body {
   display: flex;
   gap: 0.75rem;
   margin-bottom: 1.25rem;
+}
+
+.todo-form.extended {
+  flex-direction: column;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.todo-select {
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  min-width: 130px;
+}
+
+.todo-select.full {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.todo-select:focus {
+  border-color: var(--primary);
 }
 
 .todo-input {
@@ -460,6 +533,59 @@ body {
   margin-top: 0.15rem;
 }
 
+.todo-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.cat-sigong { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+.cat-gyeonjeok { background: rgba(249, 115, 22, 0.2); color: #fdba74; }
+.cat-gongbu { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+.cat-undong { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+.cat-yaksok { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
+
+.repeat-badge {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.todo-item.compact {
+  padding: 0.55rem 0.65rem;
+  gap: 0.5rem;
+}
+
+.todo-item.compact .todo-text {
+  font-size: 0.8rem;
+}
+
+.todo-item.compact .category-badge {
+  font-size: 0.55rem;
+}
+
+.day-empty {
+  list-style: none;
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border: none;
+  background: transparent;
+}
+
 .todo-actions {
   display: flex;
   gap: 0.25rem;
@@ -521,6 +647,84 @@ body {
 
 .btn-ghost.hidden {
   visibility: hidden;
+}
+
+/* Weekly grid */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.week-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.week-col.today-col {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.2);
+}
+
+.week-day-header {
+  width: 100%;
+  padding: 0.75rem 0.5rem;
+  border: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  font-family: inherit;
+}
+
+.week-day-header:hover {
+  background: rgba(167, 139, 250, 0.2);
+}
+
+.today-col .week-day-header {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(244, 114, 182, 0.2));
+}
+
+.day-name {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.day-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.day-count {
+  font-size: 0.65rem;
+  color: var(--primary);
+}
+
+.week-day-list {
+  padding: 0.5rem;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+.week-day-list .todo-item {
+  margin-bottom: 0.35rem;
+}
+
+.cal-count {
+  font-size: 0.6rem;
+  color: var(--text-muted);
 }
 
 /* Calendar */
@@ -745,8 +949,21 @@ body {
     height: 140px;
   }
 
-  .todo-form {
+  .todo-form,
+  .form-row {
     flex-direction: column;
+  }
+
+  .week-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .week-col {
+    min-height: auto;
+  }
+
+  .week-day-list {
+    max-height: none;
   }
 
   .footer {
@@ -760,9 +977,14 @@ body {
   }
 }
 
+@media (max-width: 1100px) and (min-width: 861px) {
+  .week-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 @media (max-width: 480px) {
-  .nav-btn,
-  .filter-btn {
+  .nav-btn {
     padding: 0.6rem 0.75rem;
     font-size: 0.85rem;
   }
@@ -770,5 +992,10 @@ body {
   .cal-day {
     min-height: 44px;
     font-size: 0.75rem;
+  }
+
+  .view-filter-btn {
+    font-size: 0.75rem;
+    padding: 0.45rem;
   }
 }

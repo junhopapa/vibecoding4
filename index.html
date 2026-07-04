@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DayFlow · 날짜별 할일</title>
+  <title>DayFlow · 주간 할일</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,35 +18,23 @@
         <img src="assets/hero-banner.png" alt="" class="brand-thumb">
         <div>
           <h1>DayFlow</h1>
-          <p>날짜별 할일 관리</p>
+          <p>주간 · 일별 · 월별 관리</p>
         </div>
       </div>
 
       <nav class="nav-menu">
         <p class="nav-label">메뉴</p>
-        <button class="nav-btn active" data-view="daily">
+        <button class="nav-btn active" data-view="weekly">
+          <span class="nav-icon">📆</span>
+          주간 보기
+        </button>
+        <button class="nav-btn" data-view="daily">
           <span class="nav-icon">📅</span>
           일별 보기
         </button>
         <button class="nav-btn" data-view="monthly">
           <span class="nav-icon">🗓️</span>
           월별 보기
-        </button>
-      </nav>
-
-      <nav class="nav-menu">
-        <p class="nav-label">분류</p>
-        <button class="filter-btn active" data-filter="all">
-          <span class="nav-icon">📋</span>
-          전체
-        </button>
-        <button class="filter-btn" data-filter="active">
-          <span class="nav-icon">⏳</span>
-          미완료
-        </button>
-        <button class="filter-btn" data-filter="completed">
-          <span class="nav-icon">✅</span>
-          완료
         </button>
       </nav>
 
@@ -70,13 +58,60 @@
       <header class="hero">
         <img src="assets/hero-banner.png" alt="할일 관리 배경" class="hero-image">
         <div class="hero-overlay">
-          <h2 id="heroTitle">오늘의 할일</h2>
-          <p id="heroSubtitle">체계적으로 하루를 계획하세요</p>
+          <h2 id="heroTitle">이번 주 할일</h2>
+          <p id="heroSubtitle">한 주를 한눈에 계획하세요</p>
         </div>
       </header>
 
+      <!-- 주간 보기 (메인) -->
+      <section class="view-panel active" id="weeklyView">
+        <div class="week-nav">
+          <button class="date-arrow" id="prevWeek" aria-label="이전 주">‹</button>
+          <div class="week-label">
+            <h3 id="weekTitle">2026년 7월 1주</h3>
+            <button class="btn-today" id="goThisWeek">이번 주</button>
+          </div>
+          <button class="date-arrow" id="nextWeek" aria-label="다음 주">›</button>
+        </div>
+
+        <div class="view-filter-bar" data-view-filter="weekly">
+          <button class="view-filter-btn active" data-filter="all">전체</button>
+          <button class="view-filter-btn" data-filter="active">미완료</button>
+          <button class="view-filter-btn" data-filter="completed">완료</button>
+        </div>
+
+        <form class="todo-form extended" id="weeklyTodoForm">
+          <div class="form-row">
+            <select id="weeklyCategory" class="todo-select">
+              <option value="시공">🔧 시공</option>
+              <option value="견적">📋 견적</option>
+              <option value="공부">📚 공부</option>
+              <option value="운동">💪 운동</option>
+              <option value="약속">🤝 약속</option>
+            </select>
+            <select id="weeklyRepeat" class="todo-select">
+              <option value="none">반복 없음</option>
+              <option value="daily">매일 (30일)</option>
+              <option value="weekly">매주 (12주)</option>
+              <option value="monthly">매월 (12개월)</option>
+            </select>
+            <input type="date" id="weeklyDate" class="date-input">
+          </div>
+          <div class="form-row">
+            <input type="text" id="weeklyInput" class="todo-input" placeholder="할일을 입력하세요..." maxlength="200" autocomplete="off">
+            <button type="submit" class="btn btn-primary">추가</button>
+          </div>
+        </form>
+
+        <div class="week-grid" id="weekGrid"></div>
+
+        <footer class="footer">
+          <span class="todo-count" id="weekCount">0개 남음</span>
+        </footer>
+      </section>
+
       <!-- 일별 보기 -->
-      <section class="view-panel active" id="dailyView">
+      <section class="view-panel" id="dailyView">
         <div class="date-nav">
           <button class="date-arrow" id="prevDay" aria-label="이전 날">‹</button>
           <div class="date-display">
@@ -88,16 +123,32 @@
 
         <p class="date-label" id="dateLabel"></p>
 
-        <form class="todo-form" id="todoForm">
-          <input
-            type="text"
-            id="todoInput"
-            class="todo-input"
-            placeholder="이 날짜에 할일 추가..."
-            autocomplete="off"
-            maxlength="200"
-          >
-          <button type="submit" class="btn btn-primary">추가</button>
+        <div class="view-filter-bar" data-view-filter="daily">
+          <button class="view-filter-btn active" data-filter="all">전체</button>
+          <button class="view-filter-btn" data-filter="active">미완료</button>
+          <button class="view-filter-btn" data-filter="completed">완료</button>
+        </div>
+
+        <form class="todo-form extended" id="dailyTodoForm">
+          <div class="form-row">
+            <select id="dailyCategory" class="todo-select">
+              <option value="시공">🔧 시공</option>
+              <option value="견적">📋 견적</option>
+              <option value="공부">📚 공부</option>
+              <option value="운동">💪 운동</option>
+              <option value="약속">🤝 약속</option>
+            </select>
+            <select id="dailyRepeat" class="todo-select">
+              <option value="none">반복 없음</option>
+              <option value="daily">매일 (30일)</option>
+              <option value="weekly">매주 (12주)</option>
+              <option value="monthly">매월 (12개월)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input type="text" id="todoInput" class="todo-input" placeholder="이 날짜에 할일 추가..." maxlength="200" autocomplete="off">
+            <button type="submit" class="btn btn-primary">추가</button>
+          </div>
         </form>
 
         <ul class="todo-list" id="todoList"></ul>
@@ -114,6 +165,12 @@
           <button class="date-arrow" id="prevMonth" aria-label="이전 달">‹</button>
           <h3 id="monthTitle">2026년 7월</h3>
           <button class="date-arrow" id="nextMonth" aria-label="다음 달">›</button>
+        </div>
+
+        <div class="view-filter-bar" data-view-filter="monthly">
+          <button class="view-filter-btn active" data-filter="all">전체</button>
+          <button class="view-filter-btn" data-filter="active">미완료</button>
+          <button class="view-filter-btn" data-filter="completed">완료</button>
         </div>
 
         <div class="calendar">
@@ -139,6 +196,13 @@
     <div class="modal-content">
       <h2>할일 수정</h2>
       <input type="text" id="editInput" class="todo-input" maxlength="200">
+      <select id="editCategory" class="todo-select full">
+        <option value="시공">🔧 시공</option>
+        <option value="견적">📋 견적</option>
+        <option value="공부">📚 공부</option>
+        <option value="운동">💪 운동</option>
+        <option value="약속">🤝 약속</option>
+      </select>
       <input type="date" id="editDate" class="todo-input date-edit">
       <div class="modal-actions">
         <button class="btn btn-ghost" id="cancelEdit">취소</button>
